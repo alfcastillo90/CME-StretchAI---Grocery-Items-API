@@ -28,6 +28,9 @@ A RESTful API built with Node.js, TypeScript, Express, and PostgreSQL for managi
 ### Health Check
 - `GET /health` - API health status
 
+### API Documentation
+- `GET /api-docs` - Interactive Swagger UI documentation
+
 ## 🛠️ Tech Stack
 
 - **Backend**: Node.js, TypeScript, Express
@@ -35,6 +38,7 @@ A RESTful API built with Node.js, TypeScript, Express, and PostgreSQL for managi
 - **Authentication**: JWT, bcrypt
 - **Validation**: Joi
 - **Query Builder**: Knex.js
+- **API Documentation**: Swagger/OpenAPI
 - **Analysis**: Python, pandas, matplotlib
 
 ## 📦 Installation
@@ -107,6 +111,13 @@ npm start
 ```
 
 The API will be available at `http://localhost:3000`
+
+### 6. Access API Documentation
+
+Once the server is running, you can access the interactive API documentation:
+
+- **Swagger UI**: `http://localhost:3000/api-docs`
+- **Health Check**: `http://localhost:3000/health`
 
 ## 📖 API Usage Examples
 
@@ -247,9 +258,32 @@ CREATE TABLE grocery_items (
 - **Security Headers**: Helmet.js for security headers
 - **CORS**: Configurable cross-origin resource sharing
 
+## 📚 API Documentation
+
+### Swagger UI
+
+The API includes comprehensive interactive documentation powered by Swagger UI:
+
+- **URL**: `http://localhost:3000/api-docs`
+- **Features**:
+  - Interactive endpoint testing
+  - Request/response examples
+  - Authentication testing
+  - Schema validation
+  - Downloadable OpenAPI specification
+
+### Documentation Features
+
+- **Complete API Reference**: All endpoints documented with examples
+- **Authentication Testing**: Built-in JWT token testing
+- **Request/Response Schemas**: Detailed data models
+- **Error Handling**: Comprehensive error response documentation
+- **Interactive Testing**: Test endpoints directly from the browser
+
 ## 🧪 Testing the API
 
 You can test the API using tools like:
+- **Swagger UI**: Interactive testing at `/api-docs`
 - **Postman**: Import the endpoints and test with authentication
 - **curl**: Use the examples provided above
 - **Thunder Client**: VS Code extension for API testing
