@@ -57,11 +57,9 @@ export const login = async (req: Request, res: Response) => {
     }
 
     // Generate JWT
-    const token = jwt.sign(
-      { userId: user.id, email: user.email },
-      process.env.JWT_SECRET!,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '24h' }
-    );
+    const jwtSecret = process.env.JWT_SECRET || 'fallback-secret-key';
+    const payload = { userId: user.id, email: user.email };
+    const token = jwt.sign(payload, jwtSecret, { expiresIn: 86400 }); // 24 hours in seconds
 
     res.json({
       message: 'Login successful',

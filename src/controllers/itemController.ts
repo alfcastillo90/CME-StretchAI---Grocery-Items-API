@@ -50,13 +50,18 @@ export const updateItem = async (req: AuthenticatedRequest, res: Response) => {
     const updates: UpdateItemRequest = req.body;
     const userId = req.user!.userId;
 
-    // Check if item exists and belongs to user
-    const existingItem = await db('grocery_items')
-      .where({ id, user_id: userId })
+    // First check if item exists at all
+    const itemExists = await db('grocery_items')
+      .where({ id })
       .first();
 
-    if (!existingItem) {
+    if (!itemExists) {
       return res.status(404).json({ error: 'Item not found' });
+    }
+
+    // Then check if item belongs to user
+    if (itemExists.user_id !== userId) {
+      return res.status(403).json({ error: 'Access denied' });
     }
 
     const [updatedItem] = await db('grocery_items')
@@ -79,13 +84,18 @@ export const deleteItem = async (req: AuthenticatedRequest, res: Response) => {
     const { id } = req.params;
     const userId = req.user!.userId;
 
-    // Check if item exists and belongs to user
-    const existingItem = await db('grocery_items')
-      .where({ id, user_id: userId })
+    // First check if item exists at all
+    const itemExists = await db('grocery_items')
+      .where({ id })
       .first();
 
-    if (!existingItem) {
+    if (!itemExists) {
       return res.status(404).json({ error: 'Item not found' });
+    }
+
+    // Then check if item belongs to user
+    if (itemExists.user_id !== userId) {
+      return res.status(403).json({ error: 'Access denied' });
     }
 
     await db('grocery_items')

@@ -39,6 +39,7 @@ A RESTful API built with Node.js, TypeScript, Express, and PostgreSQL for managi
 - **Validation**: Joi
 - **Query Builder**: Knex.js
 - **API Documentation**: Swagger/OpenAPI
+- **Testing**: Jest, Supertest
 - **Analysis**: Python, pandas, matplotlib
 
 ## 📦 Installation
@@ -288,6 +289,41 @@ You can test the API using tools like:
 - **curl**: Use the examples provided above
 - **Thunder Client**: VS Code extension for API testing
 
+## 🧪 Testing
+
+The project includes comprehensive unit and integration tests using Jest and Supertest.
+
+### Run Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage report
+npm run test:coverage
+
+# Run specific test suites
+npm run test:auth        # Authentication tests
+npm run test:items       # Grocery items tests
+npm run test:integration # Integration tests
+```
+
+### Test Coverage
+
+The test suite covers:
+- **Authentication**: User registration and login
+- **Grocery Items**: CRUD operations
+- **Integration**: Complete user flows
+- **Error Handling**: Invalid requests and edge cases
+- **Security**: JWT token validation
+
+### Test Database
+
+Tests use a separate test database (`cme_stretchai_grocery_test`) to ensure data isolation and prevent interference with development data.
+
 ## 📁 Project Structure
 
 ```
@@ -298,7 +334,12 @@ cme-stretchai-grocery-api/
 │   ├── routes/              # API routes
 │   ├── database/            # Database config & migrations
 │   ├── types/               # TypeScript type definitions
+│   ├── config/              # Configuration files (Swagger)
 │   └── index.ts             # Main application file
+├── tests/
+│   ├── auth/                # Authentication tests
+│   ├── items/               # Grocery items tests
+│   └── integration/         # Integration tests
 ├── analyze_data.py          # Python data analysis script
 ├── CME_StretchAI_Data_Analysis.ipynb  # Interactive Jupyter notebook
 ├── requirements.txt         # Python dependencies
